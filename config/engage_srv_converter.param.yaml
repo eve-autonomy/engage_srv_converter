@@ -17,8 +17,8 @@
   ros__parameters:
     # Double button engage: a press is valid when min_press_sec <= duration <= max_press_sec
     # A press shorter than min_press_sec / longer than max_press_sec is invalid.
+    # NOTE: keep these equal to button_manager.param.yaml (min_press_sec = pressed_period_threshold,
+    #       max_press_sec = max_allowable_period_of_pressing). They are used independently:
+    #       button_manager for use_double_button=false, this judge for use_double_button=true.
     min_press_sec: 1.0
     max_press_sec: 15.0
-
-    # Minimum time both buttons must be ON at the same time (TBD: not decided yet) [sec]
-    min_overlap_sec: 0.0

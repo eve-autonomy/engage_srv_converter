@@ -29,8 +29,6 @@ struct DoubleButtonParams
   //     ([C] shorter than min_press_sec / [B] longer than max_press_sec are invalid)
   double min_press_sec;
   double max_press_sec;
-  // Minimum time both buttons must be ON at the same time (TBD: not decided yet)
-  double min_overlap_sec;
 };
 
 struct DoubleButtonVerdict
@@ -110,7 +108,7 @@ private:
           continue;
         }
         const double overlap = std::min(e.second, r.second) - std::max(e.first, r.first);
-        if (overlap > 0.0 && overlap >= params_.min_overlap_sec) {
+        if (overlap > 0.0) {
           verdict.accepted = true;
           verdict.overlap_sec = std::max(verdict.overlap_sec, overlap);
         }

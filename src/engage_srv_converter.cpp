@@ -35,7 +35,6 @@ EngageSrvConverter::EngageSrvConverter(
   DoubleButtonParams judge_params;
   judge_params.min_press_sec = this->declare_parameter<double>("min_press_sec");
   judge_params.max_press_sec = this->declare_parameter<double>("max_press_sec");
-  judge_params.min_overlap_sec = this->declare_parameter<double>("min_overlap_sec");
   judge_ = std::make_unique<DoubleButtonJudge>(judge_params);
 
   // Subscription

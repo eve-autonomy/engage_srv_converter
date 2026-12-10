@@ -39,7 +39,6 @@ engage_srv_converter::DoubleButtonParams testParams()
   engage_srv_converter::DoubleButtonParams params;
   params.min_press_sec = 1.0;
   params.max_press_sec = 15.0;
-  params.min_overlap_sec = 0.0;
   return params;
 }
 
