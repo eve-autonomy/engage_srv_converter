@@ -15,8 +15,8 @@
 -->
 
 <launch>
-  <!-- false: engage button alone (conventional) / true: engage button + delivery reservation button -->
-  <arg name="use_double_button" default="false" />
+  <!-- true (default): engage button + delivery reservation button / false: engage button alone (conventional, only for unavoidable cases) -->
+  <arg name="use_double_button" default="true" />
   <node pkg="engage_srv_converter" exec="engage_srv_converter_node" name="engage_srv_converter" output="screen">
     <param name="use_sim_time" value="$(env AW_ROS2_USE_SIM_TIME false)" />
     <param from="$(find-pkg-share engage_srv_converter)/config/engage_srv_converter.param.yaml" />

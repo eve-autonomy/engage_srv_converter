@@ -52,9 +52,9 @@ private:
   rclcpp::Client<ExternalEngage>::SharedPtr cli_engage_;
 
   // use_double_button:
-  //   false: the engage button alone engages (conventional)
-  //   true : the engage button and the delivery reservation button must be pressed together
-  bool use_double_button_ = false;
+  //   false: the engage button alone engages (conventional, only for unavoidable cases)
+  //   true : the engage button and the delivery reservation button must be pressed together (default)
+  bool use_double_button_ = true;  // overwritten by the parameter (launch default: true)
   std::unique_ptr<DoubleButtonJudge> judge_;
 
   // Callback
